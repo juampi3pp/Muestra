@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Muestra: “Entre la memoria y el reflejo”</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Georgia", serif;
+      background: url('fondo.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #f5f5f5;
+      text-align: center;
+      overflow-x: hidden;
+    }
+    h1 {
+      margin-top: 60px;
+      font-size: 2.4em;
+      letter-spacing: 1px;
+      text-shadow: 0 0 10px rgba(0,0,0,0.6);
+    }
+    .intro {
+      max-width: 70%;
+      margin: 60px auto;
+      font-size: 1.05em;
+      line-height: 1.6;
+      background: rgba(0,0,0,0.45);
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+      position: relative;
+    }
+    .start-arrow {
+      font-size: 2.2em;
+      color: #f5f5f5;
+      background: rgba(0,0,0,0.3);
+      border: none;
+      border-radius: 50%;
+      padding: 8px 14px;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.12s ease;
+      margin-top: 24px;
+    }
+    .start-arrow:hover { background: rgba(0,0,0,0.6); transform: scale(1.08); }
+    .slider {
+      position: relative;
+      max-width: 80%;
+      margin: 60px auto;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+    }
+    .pair {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+    .pair img {
+      width: 550px;
+      max-width: 42vw;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+      transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+    .arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 2em;
+      color: #f5f5f5;
+      background: rgba(0,0,0,0.3);
+      border: none;
+      border-radius: 50%;
+      padding: 10px 15px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    .arrow:hover { background: rgba(0,0,0,0.6); }
+    .arrow.left { left: 0; }
+    .arrow.right { right: 0; }
+    .description {
+      max-width: 70%;
+      margin: 20px auto 60px;
+      font-size: 1.05em;
+      line-height: 1.6;
+      background: rgba(0,0,0,0.9);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+      display: none;
+      text-align: left;
+    }
+    .fade { opacity: 0; transition: opacity 0.5s ease; }
+    .fade.show { opacity: 1; }
+    /* pequeños ajustes responsivos */
+    @media (max-width: 880px) {
+      .pair img { width: 42vw; }
+      .description { max-width: 90%; font-size: 0.98em; }
+      .intro { max-width: 90%; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Muestra: “Entre la memoria y el reflejo”</h1>
+
+  <!-- INTRO INICIAL -->
+  <div class="intro" id="intro">
+    <p>
+      Concepto general:
+
+La muestra propone un recorrido entre memoria, tiempo y reconstrucción emocional.
+Arosio transforma su experiencia personal en lenguaje plástico, combinando dibujo, grabado y arte digital.
+El eje curatorial gira en torno a la huella, el error y la belleza en lo imperfecto.
+
+“Recordar es volver a mirar.”
+    </p>
+    <p><em>Presioná la flecha para comenzar el recorrido.</em></p>
+    <button class="start-arrow" id="startBtn" aria-label="Comenzar recorrido">&#10095;</button>
+  </div>
+
+  <!-- SLIDER -->
+  <div class="slider fade" id="slider">
+    <button class="arrow left" id="prevBtn" aria-label="Anterior">&#10094;</button>
+    <div class="pair" id="imagePair"></div>
+    <button class="arrow right" id="nextBtn" aria-label="Siguiente">&#10095;</button>
+  </div>
+
+  <div class="description fade" id="description"></div>
+
+  <script>
+    // ---------------------------
+    // ARRAY DE SLIDES (corregido)
+    // ---------------------------
+    const slides = [
+      // 1) Primera muestra: doble (usa backticks para texto largo y saltos)
+      {
+        imgs: ['Trappe1.jpg', 'Trappe.jpg'],
+        text: `OBRA 1: “TRAPPE” (2018)<br>
+<strong>Técnica:</strong> dibujo con lápices grafito y de color sobre papel<br>
+<strong>Dimensiones:</strong> 35 × 35 cm<br>
+<strong>Estilo:</strong> semi realista<br><br>
+Inspirada en la leyenda santafesina del Embolsadito, representa la sensación de encierro, alerta y angustia. A través del contraste entre luces y sombras, Arosio logra expresar un clima psicológico que recuerda al expresionismo. Trappe significa “trampa” en francés, un pequeño guiño al protagonista de la leyenda.<br><br>
+<em>Texto curatorial:</em> “El miedo puede inmovilizarnos, pero también revelarnos quiénes somos. En Trappe, Arosio convierte la angustia en una forma de belleza contenida.”`
+      },
+
+      // 2) a 7) Seis obras individuales (cada objeto con un solo nombre de imagen)
+      {
+        imgs: ['casualidad.jpg'],
+        text: `OBRA 2: “CAUSALIDAD” (2019).<br><strong>Técnica:</strong> serie de grabados intervenidos con collage y dibujo sobre carton<br><strong>Dimensiones:</strong> variadas<br><strong>Estilo:</strong> Abstracto experimental<br><strong>Concepto:</strong> del error surge la belleza; la cicatriz es parte de la identidad<br><br> Esta serie nació de la reutilización de materiales desechados y pruebas de grabados antiguos. Con un lenguaje plástico fragmentado, la artista construye nuevas imágenes sobre los restos de obras pasadas, como metáfora de la memoria<br><br>
+<em>Texto Curatorial:</em>“En Causalidad, los errores se transforman en memoria y las grietas se vuelven caminos hacia la belleza. Como el kintsugi japonés, la artista repara con oro simbólico sus huellas y fallos, transformándolos en memoria viva.” `
+      },
+      {
+        imgs: ['casualidad1.jpg'],
+        text: `OBRA 2: “CAUSALIDAD” (2019).<br><strong>Técnica:</strong> serie de grabados intervenidos con collage y dibujo sobre carton<br><strong>Dimensiones:</strong> variadas<br><strong>Estilo:</strong> Abstracto experimental<br><strong>Concepto:</strong> del error surge la belleza; la cicatriz es parte de la identidad<br><br> Esta serie nació de la reutilización de materiales desechados y pruebas de grabados antiguos. Con un lenguaje plástico fragmentado, la artista construye nuevas imágenes sobre los restos de obras pasadas, como metáfora de la memoria<br><br>
+<em>Texto Curatorial:</em>“En Causalidad, los errores se transforman en memoria y las grietas se vuelven caminos hacia la belleza. Como el kintsugi japonés, la artista repara con oro simbólico sus huellas y fallos, transformándolos en memoria viva.”.`
+      },
+      {
+        imgs: ['casualidad2.jpg'],
+        text: `OBRA 2: “CAUSALIDAD” (2019).<br><strong>Técnica:</strong> serie de grabados intervenidos con collage y dibujo sobre carton<br><strong>Dimensiones:</strong> variadas<br><strong>Estilo:</strong> Abstracto experimental<br><strong>Concepto:</strong> del error surge la belleza; la cicatriz es parte de la identidad<br><br> Esta serie nació de la reutilización de materiales desechados y pruebas de grabados antiguos. Con un lenguaje plástico fragmentado, la artista construye nuevas imágenes sobre los restos de obras pasadas, como metáfora de la memoria<br><br>
+<em>Texto Curatorial:</em>“En Causalidad, los errores se transforman en memoria y las grietas se vuelven caminos hacia la belleza. Como el kintsugi japonés, la artista repara con oro simbólico sus huellas y fallos, transformándolos en memoria viva.”`
+      },
+      {
+        imgs: ['casualidad3.jpg'],
+        text: `OBRA 2: “CAUSALIDAD” (2019).<br><strong>Técnica:</strong> serie de grabados intervenidos con collage y dibujo sobre carton<br><strong>Dimensiones:</strong> variadas<br><strong>Estilo:</strong> Abstracto experimental<br><strong>Concepto:</strong> del error surge la belleza; la cicatriz es parte de la identidad<br><br> Esta serie nació de la reutilización de materiales desechados y pruebas de grabados antiguos. Con un lenguaje plástico fragmentado, la artista construye nuevas imágenes sobre los restos de obras pasadas, como metáfora de la memoria<br><br>
+<em>Texto Curatorial:</em>“En Causalidad, los errores se transforman en memoria y las grietas se vuelven caminos hacia la belleza. Como el kintsugi japonés, la artista repara con oro simbólico sus huellas y fallos, transformándolos en memoria viva.”`
+      },
+      {
+        imgs: ['casualidad4.jpg'],
+        text: `OBRA 2: “CAUSALIDAD” (2019).<br><strong>Técnica:</strong> serie de grabados intervenidos con collage y dibujo sobre carton<br><strong>Dimensiones:</strong> variadas<br><strong>Estilo:</strong> Abstracto experimental<br><strong>Concepto:</strong> del error surge la belleza; la cicatriz es parte de la identidad<br><br> Esta serie nació de la reutilización de materiales desechados y pruebas de grabados antiguos. Con un lenguaje plástico fragmentado, la artista construye nuevas imágenes sobre los restos de obras pasadas, como metáfora de la memoria<br><br>
+<em>Texto Curatorial:</em>“En Causalidad, los errores se transforman en memoria y las grietas se vuelven caminos hacia la belleza. Como el kintsugi japonés, la artista repara con oro simbólico sus huellas y fallos, transformándolos en memoria viva.”`
+      },
+      {
+        imgs: ['causalidad5.jpg'],
+        text: `OBRA 2: “CAUSALIDAD” (2019).<br><strong>Técnica:</strong> serie de grabados intervenidos con collage y dibujo sobre carton<br><strong>Dimensiones:</strong> variadas<br><strong>Estilo:</strong> Abstracto experimental<br><strong>Concepto:</strong> del error surge la belleza; la cicatriz es parte de la identidad<br><br> Esta serie nació de la reutilización de materiales desechados y pruebas de grabados antiguos. Con un lenguaje plástico fragmentado, la artista construye nuevas imágenes sobre los restos de obras pasadas, como metáfora de la memoria<br><br>
+<em>Texto Curatorial:</em>“En Causalidad, los errores se transforman en memoria y las grietas se vuelven caminos hacia la belleza. Como el kintsugi japonés, la artista repara con oro simbólico sus huellas y fallos, transformándolos en memoria viva.”`
+      },
+
+      // 8) Última muestra: doble
+      {
+        imgs: ['pasaria1.png', 'pasaria2.jpg'],
+        text: `OBRA 3: “¿QUÉ PASARÍA...?” (2021)<br><strong>Técnica:</strong> ilustración digital en una sola capa con manchas de color<br><strong>Dimensiones:</strong> 2899 × 1984 px / 3089 × 1984 px<br><strong>Estilo:</strong> figurativo contemporáneo<br><strong>Concepto:</strong> lo personal y lo social se funden en una imagen íntima y poética.<br><br> Inspirada en el libro “27, cuando me convertí en planta” de Nadia Burkett Simonutti, la artista reflexiona sobre el dolor, la pérdida y la resiliencia durante la pandemia<br><br>
+<em>Texto Curatorial:</em>“Durante la pandemia, la artista transforma el aislamiento en reflexión. Lo personal se vuelve universal, el dolor se comparte y la imagen se vuelve testimonio.” `
+      }
+    ];
+
+    // ---------------------------
+    // Variables y elementos DOM
+    // ---------------------------
+    let current = -1; // -1 = intro visible
+    const introEl = document.getElementById('intro');
+    const sliderEl = document.getElementById('slider');
+    const descEl = document.getElementById('description');
+    const pairEl = document.getElementById('imagePair');
+    const startBtn = document.getElementById('startBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+
+    // Añadimos listeners
+    startBtn.addEventListener('click', startShow);
+    nextBtn.addEventListener('click', () => { changeSlide(1); });
+    prevBtn.addEventListener('click', () => { changeSlide(-1); });
+
+    // Mostrar estado inicial (solo intro)
+    updateUI();
+
+    // ---------------------------
+    // Funciones
+    // ---------------------------
+    function startShow() {
+      // inicia en la primera slide
+      current = 0;
+      updateSlide();
+    }
+
+    function changeSlide(delta) {
+      if (current === -1) return; // si aún no empezó, ignorar
+      current = (current + delta + slides.length) % slides.length;
+      updateSlide();
+    }
+
+    function updateSlide() {
+      try {
+        if (current < 0 || current >= slides.length) {
+          console.warn('Índice de slide fuera de rango:', current);
+          return updateUI();
+        }
+
+        // ocultar intro y mostrar slider + descripción
+        introEl.style.display = 'none';
+        sliderEl.style.display = 'flex';
+        descEl.style.display = 'block';
+
+        const s = slides[current];
+        // crear las imágenes
+        pairEl.innerHTML = s.imgs.map((src, i) => {
+          // alt con número útil para accesibilidad
+          return `<img src="${escapeHtml(src)}" alt="Obra ${current + 1}${s.imgs.length > 1 ? ' - ' + (i+1) : ''}">`;
+        }).join('');
+
+        // poner texto (ya con <br> y etiquetas HTML dentro de backticks)
+        descEl.innerHTML = s.text;
+
+        // animación clase
+        sliderEl.classList.remove('show'); descEl.classList.remove('show');
+        void sliderEl.offsetWidth;
+        sliderEl.classList.add('show'); descEl.classList.add('show');
+
+        console.log('Mostrando slide', current);
+      } catch (err) {
+        console.error('Error en updateSlide:', err);
+      }
+    }
+
+    function updateUI() {
+      // Estado intro
+      introEl.style.display = (current === -1) ? 'block' : 'none';
+      sliderEl.style.display = (current === -1) ? 'none' : 'flex';
+      descEl.style.display = (current === -1) ? 'none' : 'block';
+    }
+
+    // pequeña función para evitar inyección accidental si editás nombres de archivos
+    function escapeHtml(text) {
+      return String(text).replace(/[&<>"]/g, function (m) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m];
+      });
+    }
+
+    // --------------------------------------------------
+    // Mensaje inicial en consola para facilitar debugging
+    // --------------------------------------------------
+    console.log('Script cargado. slides.length =', slides.length);
+  </script>
+
+</body>
+</html>
